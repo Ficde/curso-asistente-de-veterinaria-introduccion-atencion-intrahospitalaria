@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+/* 🐾 HUELLAS SUAVES FICDE */
+.huella {
+    position: fixed;
+    pointer-events: none;
+    font-size: 22px;
+    opacity: 0.85;
+    z-index: 9999;
+    color: var(--ficde-naranja);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+    animation: huellaFade 2.8s ease-out forwards;
+}
+
+@keyframes huellaFade {
+    0% {
+        transform: scale(1) translateY(0);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(0.75) translateY(24px);
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Introducción al Manejo Intrahospitalario</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Rol del asistente, internación, higiene, confort y monitoreo básico de pacientes.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Prioridades, bioseguridad, dolor, fluidoterapia, registros y trabajo en equipo.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Descompensaciones, vómitos, catéter, aislamiento, caídas, visitas y errores de medicación.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Rutinas de turno, planillas, orden, higiene, entregas, autoevaluación y aprendizaje continuo.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: MÓDULO – INTRO AL MANEJO INTRAHOSPITALARIO =====
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Rol',
+      title: 'Rol del asistente intrahospitalario',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Colabora en el cuidado diario de los pacientes internados', color: 'green' },
+        { text: 'Es responsable de todas las decisiones médicas sin supervisión', color: 'red' },
+        { text: 'Registra parámetros, cambios clínicos y tratamientos realizados', color: 'green' },
+        { text: 'Su trabajo es solo administrativo y sin contacto con animales', color: 'red' }
+      ],
+      tutor: 'Ubicá tu rol como nexo entre el paciente, el tutor y el veterinario.',
+      explanation: 'El asistente intrahospitalario cumple funciones de cuidado directo, registro y apoyo al equipo clínico.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Internación',
+      title: 'Objetivos de la internación',
+      instruction: 'Selecciona objetivos básicos de la internación veterinaria.',
+      items: [
+        { text: 'Monitorizar de cerca la evolución del paciente', correct: true },
+        { text: 'Administrar tratamientos que requieren supervisión', correct: true },
+        { text: 'Mantener condiciones controladas de higiene y confort', correct: true },
+        { text: 'Realizar estudios y controles seriados', correct: true }
+      ],
+      tutor: 'Pensá la internación como un entorno controlado para cuidar y observar.',
+      explanation: 'La hospitalización permite un seguimiento estrecho y la aplicación de terapias complejas.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Higiene',
+      title: 'Higiene y bioseguridad en internación',
+      instruction: 'Marca en verde las ideas correctas.',
+      items: [
+        { text: 'La limpieza y desinfección regular reducen riesgo de infecciones', color: 'green' },
+        { text: 'No es necesario lavarse las manos entre pacientes', color: 'red' },
+        { text: 'Cada jaula o box debe limpiarse siguiendo un protocolo', color: 'green' },
+        { text: 'El material contaminado se maneja igual que la basura común', color: 'red' }
+      ],
+      tutor: 'Higiene y bioseguridad son la base del manejo intrahospitalario.',
+      explanation: 'El cumplimiento de normas de limpieza y protección personal es esencial en áreas de internación.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Confort',
+      title: 'Confort del paciente internado',
+      instruction: 'Selecciona aspectos que influyen en el bienestar del paciente.',
+      items: [
+        { text: 'Cama limpia y seca', correct: true },
+        { text: 'Temperatura ambiental adecuada', correct: true },
+        { text: 'Ruido y estrés ambiental controlados', correct: true },
+        { text: 'Acceso a agua fresca salvo que esté contraindicado', correct: true }
+      ],
+      tutor: 'El bienestar impacta directamente en la recuperación.',
+      explanation: 'El entorno físico y emocional del paciente internado debe ser cuidado de forma sistemática.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Signos vitales',
+      title: 'Control de parámetros básicos',
+      instruction: 'Marca en verde los controles habituales en internación.',
+      items: [
+        { text: 'Frecuencia cardíaca y respiratoria', color: 'green' },
+        { text: 'Temperatura corporal', color: 'green' },
+        { text: 'Color de mucosas y tiempo de relleno capilar', color: 'green' },
+        { text: 'Solo observar al animal “a ojo” sin mediciones', color: 'red' }
+      ],
+      tutor: 'Usá planillas o registros para seguir la evolución de estos parámetros.',
+      explanation: 'El monitoreo seriado permite detectar cambios sutiles pero relevantes.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Nutrición',
+      title: 'Alimentación en internación',
+      instruction: 'Selecciona enunciados correctos sobre alimentación hospitalaria.',
+      items: [
+        { text: 'Adaptar la dieta al tipo de enfermedad y a las indicaciones médicas', correct: true },
+        { text: 'Registrar apetito y cantidad consumida', correct: true },
+        { text: 'Respetar restricciones de dieta o ayuno cuando se indiquen', correct: true },
+        { text: 'Ofrecer cualquier alimento disponible sin consulta', correct: false }
+      ],
+      tutor: 'La alimentación es parte del tratamiento, no solo un “extra”.',
+      explanation: 'La nutrición adecuada forma parte del plan terapéutico del paciente internado.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Eliminaciones',
+      title: 'Control de eliminaciones',
+      instruction: 'Marca en verde las acciones correctas.',
+      items: [
+        { text: 'Registrar frecuencia y características de orina y heces', color: 'green' },
+        { text: 'Observar presencia de vómitos y su aspecto', color: 'green' },
+        { text: 'No anotar estos datos porque “son detalles menores”', color: 'red' },
+        { text: 'Informar cambios importantes al veterinario', color: 'green' }
+      ],
+      tutor: 'Las eliminaciones hablan del funcionamiento de varios sistemas.',
+      explanation: 'Cambios en orina, heces o vómitos suelen reflejar evolución del cuadro clínico.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Contención',
+      title: 'Contención física y emocional',
+      instruction: 'Selecciona prácticas adecuadas de contención.',
+      items: [
+        { text: 'Sujetar al animal con firmeza pero sin violencia', correct: true },
+        { text: 'Usar bozales o lazos cuando hay riesgo de mordedura', correct: true },
+        { text: 'Minimizar manipulaciones innecesarias', correct: true },
+        { text: 'Ignorar signos de miedo o estrés', correct: false }
+      ],
+      tutor: 'La contención correcta protege al animal y al equipo.',
+      explanation: 'El manejo amable y seguro reduce el estrés y los accidentes.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Comunicación',
+      title: 'Comunicación intrahospitalaria',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Registrar por escrito indicaciones y cambios de conducta', color: 'green' },
+        { text: 'Comunicar verbalmente hallazgos relevantes al veterinario', color: 'green' },
+        { text: 'Confiar en la memoria sin dejar constancia', color: 'red' },
+        { text: 'Usar un lenguaje claro y ordenado al transmitir información', color: 'green' }
+      ],
+      tutor: 'La buena comunicación evita errores y pérdidas de información.',
+      explanation: 'El trabajo en equipo se sostiene en registros y comunicación efectiva.'
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Observación',
+      title: 'Valor de la observación continua',
+      instruction: 'Explica por qué la observación frecuente del paciente internado puede detectar complicaciones antes de que sean graves.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('cambio') || v.includes('empeor') || v.includes('evoluc')) &&
+          (v.includes('tempran') || v.includes('antes') || v.includes('tiempo')) &&
+          (v.includes('obser') || v.includes('vigilan') || v.includes('control'))
+        );
+      },
+      tutor: 'Mencioná al menos un ejemplo de cambio sutil (apetito, conducta, respiración).',
+      explanation: 'La vigilancia constante permite intervenir precozmente ante signos de descompensación.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Errores',
+      title: 'Errores a evitar en internación',
+      instruction: 'Selecciona conductas que deben evitarse.',
+      items: [
+        { text: 'No verificar la identificación del paciente antes de medicar', correct: true },
+        { text: 'Olvidar registrar la administración de medicamentos', correct: true },
+        { text: 'Dejar puertas o jaulas mal cerradas', correct: true },
+        { text: 'Comprobar órdenes e indicaciones antes de actuar', correct: false }
+      ],
+      tutor: 'Muchos problemas se previenen con hábitos de verificación y registro.',
+      explanation: 'La internación exige rigor en identificación, seguridad y documentación.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Bioseguridad',
+      title: 'Riesgo de transmisión cruzada',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'La falta de higiene de manos facilita infecciones cruzadas', color: 'green' },
+        { text: 'Compartir mantas y utensilios sin lavado puede transmitir agentes', color: 'green' },
+        { text: 'Las áreas de aislamiento requieren protocolos especiales', color: 'green' },
+        { text: 'No hay problema en pasar de un paciente a otro sin cambiar guantes', color: 'red' }
+      ],
+      tutor: 'Pensá en cada paciente como potencial fuente y receptor de patógenos.',
+      explanation: 'Las medidas de bioseguridad son clave para proteger a pacientes vulnerables.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Dolor',
+      title: 'Detección de dolor en internación',
+      instruction: 'Selecciona signos que pueden sugerir dolor en un paciente hospitalizado.',
+      items: [
+        { text: 'Inquietud o incapacidad para descansar', correct: true },
+        { text: 'Quejidos, gemidos o vocalización anormal', correct: true },
+        { text: 'Posturas antálgicas o protección de una zona', correct: true },
+        { text: 'Agresividad repentina al manipularlo', correct: true }
+      ],
+      tutor: 'El dolor no siempre se expresa con “llanto”; mirá conducta y postura.',
+      explanation: 'La evaluación del dolor permite ajustar el plan analgésico.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Fluidoterapia',
+      title: 'Control de pacientes con fluidos',
+      instruction: 'Marca en verde las prácticas correctas.',
+      items: [
+        { text: 'Revisar con frecuencia el sitio de venoclisis', color: 'green' },
+        { text: 'Controlar la velocidad de goteo según indicación', color: 'green' },
+        { text: 'Ignorar signos de inflamación o dolor en la pata', color: 'red' },
+        { text: 'Registrar volumen administrado y cambios en el paciente', color: 'green' }
+      ],
+      tutor: 'La fluidoterapia mal controlada puede causar tanto déficit como sobrecarga.',
+      explanation: 'Los pacientes con sueros requieren vigilancia específica y sistemática.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Estrés',
+      title: 'Reducción del estrés intrahospitalario',
+      instruction: 'Selecciona medidas que ayudan a reducir el estrés de los animales internados.',
+      items: [
+        { text: 'Evitar ruidos intensos y manipulaciones bruscas', correct: true },
+        { text: 'Ofrecer refugios visuales o mantas cuando sea posible', correct: true },
+        { text: 'Mantener rutinas de alimentación y limpieza lo más predecibles posible', correct: true },
+        { text: 'Permitir visitas controladas del tutor cuando el protocolo lo permite', correct: true }
+      ],
+      tutor: 'Menos estrés suele traducirse en mejor recuperación.',
+      explanation: 'El ambiente hospitalario debe adaptarse para reducir el miedo y la ansiedad.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Comunicación con tutores',
+      title: 'Información sobre la internación',
+      instruction: 'Marca en verde prácticas adecuadas al hablar con tutores.',
+      items: [
+        { text: 'Explicar de forma sencilla cómo se controla al paciente', color: 'green' },
+        { text: 'Responder dudas dentro del marco de tus funciones', color: 'green' },
+        { text: 'Dar diagnósticos o pronósticos por cuenta propia', color: 'red' },
+        { text: 'Transmitir al veterinario las inquietudes del tutor', color: 'green' }
+      ],
+      tutor: 'Tu rol comunicador es importante, pero siempre dentro de tus límites profesionales.',
+      explanation: 'La relación con el tutor se construye con información clara y honesta.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Registros',
+      title: 'Calidad de los registros',
+      instruction: 'Selecciona características de un buen registro intrahospitalario.',
+      items: [
+        { text: 'Claro y legible', correct: true },
+        { text: 'Cronológico y actualizado', correct: true },
+        { text: 'Objetivo y descriptivo', correct: true },
+        { text: 'Incluye firma o iniciales del responsable', correct: true }
+      ],
+      tutor: 'Recordá: lo que no está escrito “no existe” a nivel clínico y legal.',
+      explanation: 'Los registros son herramientas de trabajo, comunicación y responsabilidad profesional.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Prioridades',
+      title: 'Organizar el trabajo en sala',
+      instruction: 'Marca en verde los criterios adecuados para organizar tareas.',
+      items: [
+        { text: 'Atender primero a pacientes más críticos o inestables', color: 'green' },
+        { text: 'Revisar horarios de medicación y fluidoterapia', color: 'green' },
+        { text: 'Elegir tareas al azar sin priorizar', color: 'red' },
+        { text: 'Coordinar con el equipo para distribuir responsabilidades', color: 'green' }
+      ],
+      tutor: 'Un buen orden de tareas reduce omisiones y retrasos en tratamientos.',
+      explanation: 'La priorización se basa en la gravedad y los tiempos pautados de intervención.'
+    },
+    {
+      type: 'text',
+      badge: 'Rol asistente',
+      title: 'Aporte del asistente en internación',
+      instruction: 'Describe brevemente cómo el asistente puede mejorar la calidad del manejo intrahospitalario.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('obser') || v.includes('registro') || v.includes('vigilan')) &&
+          (v.includes('cuidado') || v.includes('bienestar') || v.includes('confort')) &&
+          (v.includes('equipo') || v.includes('comunic') || v.includes('veterin'))
+        );
+      },
+      tutor: 'Pensá en cuidado directo, registro, comunicación y cumplimiento de protocolos.',
+      explanation: 'El asistente es pieza central en la ejecución cotidiana del plan de internación.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Empeoramiento',
+      title: 'Paciente que se descompensa',
+      instruction: 'Un perro internado por gastroenteritis comienza a mostrar mucosas pálidas y pulso débil. Describe qué harías y qué datos registrarías antes y durante la comunicación al veterinario.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('signo') || v.includes('vital') || v.includes('frecuen') || v.includes('mucosa')) &&
+          (v.includes('registr') || v.includes('anot')) &&
+          (v.includes('avis') || v.includes('comunic') || v.includes('inform'))
+        );
+      },
+      tutor: 'Mencioná signos vitales, cambios respecto a controles previos y hora del hallazgo.',
+      explanation: 'Los cambios bruscos en internación deben detectarse y comunicarse de inmediato.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Fuga',
+      title: 'Animal que intenta escapar',
+      instruction: 'Un gato hospitalizado intenta salir cada vez que abrís la jaula. Marca en verde las acciones adecuadas.',
+      items: [
+        { text: 'Abrir la puerta solo lo necesario para maniobrar', color: 'green' },
+        { text: 'Usar técnicas de contención seguras y calmas', color: 'green' },
+        { text: 'Dejar la puerta abierta para que “se calme solo”', color: 'red' },
+        { text: 'Valorar si necesita un box más adecuado o enriquecido', color: 'green' }
+      ],
+      tutor: 'La seguridad del paciente incluye prevenir fugas y caídas.',
+      explanation: 'Los animales internados pueden intentar huir por miedo o estrés, aumentando el riesgo de accidentes.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Vómitos',
+      title: 'Vómitos en un paciente internado',
+      instruction: 'Un perro hospitalizado vomita varias veces. Selecciona acciones lógicas.',
+      items: [
+        { text: 'Registrar número de episodios, aspecto y contenido del vómito', correct: true },
+        { text: 'Retirar temporalmente el alimento hasta recibir indicaciones', correct: true },
+        { text: 'Limpiar al paciente y el entorno para evitar aspiraciones y contaminación', correct: true },
+        { text: 'Avisar al veterinario sobre la nueva situación', correct: true }
+      ],
+      tutor: 'No naturalices el vómito en internación; siempre tiene relevancia clínica.',
+      explanation: 'Los vómitos repetidos pueden indicar empeoramiento o efectos de tratamientos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Catéter',
+      title: 'Problemas en el sitio de venoclisis',
+      instruction: 'Notás que la zona donde entra el catéter IV está inflamada y dolorosa. Marca en verde las acciones correctas.',
+      items: [
+        { text: 'Detener o ralentizar la infusión según protocolo local', color: 'green' },
+        { text: 'Avisar de inmediato al veterinario o responsable', color: 'green' },
+        { text: 'Ignorar el hallazgo porque el suero sigue goteando', color: 'red' },
+        { text: 'Registrar el cambio en la ficha', color: 'green' }
+      ],
+      tutor: 'La extravasación o flebitis deben resolverse cuanto antes para evitar complicaciones.',
+      explanation: 'Los catéteres requieren inspección frecuente del sitio de inserción.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Inapetencia',
+      title: 'Paciente que no quiere comer',
+      instruction: 'Un gato internado deja de comer de un día para otro. Selecciona pasos razonables.',
+      items: [
+        { text: 'Anotar la disminución del apetito', correct: true },
+        { text: 'Ofrecer el alimento en un ambiente tranquilo', correct: true },
+        { text: 'Probar con comida más palatable si está permitido', correct: true },
+        { text: 'Comentar el cambio con el veterinario para reevaluación', correct: true }
+      ],
+      tutor: 'El apetito es un buen indicador de cómo se siente el paciente.',
+      explanation: 'La anorexia en internación puede indicar dolor, náuseas o progresión de la enfermedad.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Pacientes contagiosos',
+      title: 'Manejo de aislamiento',
+      instruction: 'Un perro con enfermedad altamente contagiosa está aislado. Marca en verde las prácticas correctas.',
+      items: [
+        { text: 'Usar ropa y guantes exclusivos para su box', color: 'green' },
+        { text: 'Ingresar a su jaula después de atender a los animales sanos', color: 'green' },
+        { text: 'Usar el mismo material sin desinfección para todos', color: 'red' },
+        { text: 'Desinfectar cuidadosamente al salir del box', color: 'green' }
+      ],
+      tutor: 'Pensá en “no sacar nada contaminado” del área de aislamiento.',
+      explanation: 'El aislamiento protege al resto de los pacientes y al personal.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Dolor posquirúrgico',
+      title: 'Perro inquieto tras cirugía',
+      instruction: 'Un perro posquirúrgico está muy inquieto y gime. Selecciona respuestas correctas.',
+      items: [
+        { text: 'Evaluar postura, respiración y signos de dolor', correct: true },
+        { text: 'Comprobar vendajes y zona de la herida', correct: true },
+        { text: 'Registrar los hallazgos y hora de inicio', correct: true },
+        { text: 'Avisar al veterinario para posible ajuste de analgesia', correct: true }
+      ],
+      tutor: 'El control del dolor es una parte central del manejo intrahospitalario.',
+      explanation: 'La inquietud posoperatoria a menudo refleja dolor o incomodidad.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Caída',
+      title: 'Caída dentro de la sala',
+      instruction: 'Un perro internado se cae de la camilla. Marca en verde las acciones adecuadas.',
+      items: [
+        { text: 'Evaluar si hay cojeras, dolor o cambios de conducta', color: 'green' },
+        { text: 'Registrar el incidente de forma detallada', color: 'green' },
+        { text: 'No informar a nadie si “parece estar bien”', color: 'red' },
+        { text: 'Avisar al veterinario y seguir las indicaciones de revisión', color: 'green' }
+      ],
+      tutor: 'Los incidentes deben asumirse con transparencia y manejo responsable.',
+      explanation: 'Una caída puede provocar lesiones ocultas que requieren evaluación profesional.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Tutor',
+      title: 'Visitas de tutores',
+      instruction: 'Durante la visita de un tutor, selecciona buenas prácticas.',
+      items: [
+        { text: 'Explicar normas de higiene y contacto con el animal', correct: true },
+        { text: 'Supervisar el manejo para evitar desconexión de sueros o equipos', correct: true },
+        { text: 'Proteger la intimidad de otros pacientes', correct: true },
+        { text: 'Responder dudas sobre cuidados generales, derivando las médicas al veterinario', correct: true }
+      ],
+      tutor: 'Las visitas pueden ser beneficiosas si se gestionan correctamente.',
+      explanation: 'La presencia del tutor puede reducir estrés pero requiere control del entorno.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Errores de medicación',
+      title: 'Dosis omitida o duplicada',
+      instruction: 'Detectás que un medicamento no se administró en el horario indicado. Marca en verde las acciones correctas.',
+      items: [
+        { text: 'Registrar el error en la hoja de medicación', color: 'green' },
+        { text: 'Informar de inmediato al veterinario o responsable', color: 'green' },
+        { text: 'Modificar por tu cuenta el horario sin avisar', color: 'red' },
+        { text: 'Revisar qué pasó para prevenir nuevos errores', color: 'green' }
+      ],
+      tutor: 'La gestión transparente de errores mejora la seguridad del paciente.',
+      explanation: 'Las omisiones o duplicaciones deben reconocerse y corregirse con protocolos claros.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Rutina',
+      title: 'Rutina de inicio de turno',
+      instruction: 'Selecciona acciones que deberían estar en tu rutina al iniciar el turno.',
+      items: [
+        { text: 'Revisar todos los pacientes y sus planillas', correct: true },
+        { text: 'Verificar sueros, bombas y medicaciones próximas', correct: true },
+        { text: 'Comprobar orden y limpieza general de la sala', correct: true },
+        { text: 'Aclarar dudas de indicaciones con el equipo', correct: true }
+      ],
+      tutor: 'Un buen comienzo de turno marca el ritmo de todo el día.',
+      explanation: 'La organización inicial reduce errores y olvidos durante la jornada.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Check rápido',
+      title: 'Chequeo rápido paciente por paciente',
+      instruction: 'Marca en verde elementos de un chequeo breve durante el día.',
+      items: [
+        { text: 'Aspecto general y nivel de conciencia', color: 'green' },
+        { text: 'Respiración, mucosas y postura', color: 'green' },
+        { text: 'Estado de jaula, cama y fluidos', color: 'green' },
+        { text: 'Evitar mirar detalles para ahorrar tiempo', color: 'red' }
+      ],
+      tutor: 'Pequeños chequeos frecuentes valen más que uno muy largo y aislado.',
+      explanation: 'Los controles intermitentes permiten ajustar cuidados de forma dinámica.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Planillas',
+      title: 'Uso de planillas de control',
+      instruction: 'Selecciona buenas prácticas al usar planillas intrahospitalarias.',
+      items: [
+        { text: 'Completar datos inmediatamente después de cada procedimiento', correct: true },
+        { text: 'Usar un formato uniforme acordado por el equipo', correct: true },
+        { text: 'Evitar tachaduras confusas y aclarar correcciones', correct: true },
+        { text: 'Dejar espacios en blanco “para completar luego”', correct: false }
+      ],
+      tutor: 'Las planillas son herramientas vivas que deben estar siempre actualizadas.',
+      explanation: 'El registro en tiempo real evita lagunas de información.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Orden',
+      title: 'Organizar jaulas y boxes',
+      instruction: 'Marca en verde prácticas correctas.',
+      items: [
+        { text: 'Etiquetar cada jaula con datos del paciente y precauciones especiales', color: 'green' },
+        { text: 'Separar en lo posible pacientes contagiosos de los demás', color: 'green' },
+        { text: 'Guardar material sucio en la misma zona que el limpio', color: 'red' },
+        { text: 'Revisar que puertas y cierres estén firmes', color: 'green' }
+      ],
+      tutor: 'El orden físico de la sala facilita un trabajo seguro y eficiente.',
+      explanation: 'La organización espacial influye en bioseguridad y flujo de trabajo.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Higiene paciente',
+      title: 'Higiene y confort del paciente',
+      instruction: 'Selecciona cuidados básicos de higiene en internación.',
+      items: [
+        { text: 'Cambiar mantas o empapadores sucios', correct: true },
+        { text: 'Limpiar zonas con orina, heces o secreciones', correct: true },
+        { text: 'Cepillar o acomodar el pelaje si está permitido', correct: true },
+        { text: 'Secar bien al animal después de limpiezas húmedas', correct: true }
+      ],
+      tutor: 'Un paciente limpio es un paciente más cómodo y menos propenso a infecciones.',
+      explanation: 'La higiene corporal y del entorno forma parte del cuidado integral.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Checklist salida',
+      title: 'Revisión antes del fin de turno',
+      instruction: 'Marca en verde aspectos que deberías revisar antes de entregar el turno.',
+      items: [
+        { text: 'Que todas las medicaciones del turno estén registradas', color: 'green' },
+        { text: 'Que las planillas de signos vitales estén completas', color: 'green' },
+        { text: 'Dejar sueros y bombas sin revisar para el turno siguiente', color: 'red' },
+        { text: 'Informar verbalmente cambios importantes al próximo turno', color: 'green' }
+      ],
+      tutor: 'La continuidad del cuidado depende de una buena entrega de turno.',
+      explanation: 'Cada cambio de turno es un punto crítico en la transmisión de información.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Autoevaluación',
+      title: 'Autoevaluación del propio trabajo',
+      instruction: 'Selecciona preguntas útiles para revisar tu desempeño diario.',
+      items: [
+        { text: '¿Registré todo lo que hice y observé?', correct: true },
+        { text: '¿Priorizé bien las tareas según la gravedad?', correct: true },
+        { text: '¿Respeté las normas de bioseguridad?', correct: true },
+        { text: '¿Comuniqué todas las dudas y hallazgos relevantes?', correct: true }
+      ],
+      tutor: 'La autocrítica constructiva te ayuda a crecer como profesional.',
+      explanation: 'Revisar el propio trabajo mejora la calidad del cuidado intrahospitalario.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Trabajo en equipo',
+      title: 'Integración en el equipo',
+      instruction: 'Marca en verde actitudes que favorecen el trabajo en equipo.',
+      items: [
+        { text: 'Compartir información clara y oportuna', color: 'green' },
+        { text: 'Pedir ayuda cuando una tarea excede tus capacidades', color: 'green' },
+        { text: 'Criticar a otros frente a tutores o pacientes', color: 'red' },
+        { text: 'Respetar los roles y funciones de cada integrante', color: 'green' }
+      ],
+      tutor: 'Un buen clima de equipo repercute en mejores cuidados para los pacientes.',
+      explanation: 'La colaboración y el respeto mutuo son esenciales en internación.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Aprendizaje',
+      title: 'Seguir aprendiendo en internación',
+      instruction: 'Selecciona estrategias para seguir mejorando en manejo intrahospitalario.',
+      items: [
+        { text: 'Revisar casos con el veterinario y preguntar dudas', correct: true },
+        { text: 'Leer protocolos y actualizaciones del servicio', correct: true },
+        { text: 'Observar cómo otros compañeros experimentados organizan su trabajo', correct: true },
+        { text: 'Desentenderse de las oportunidades de formación', correct: false }
+      ],
+      tutor: 'Cada guardia es una oportunidad de aprendizaje clínico y organizativo.',
+      explanation: 'El desarrollo profesional continuo fortalece la calidad del cuidado intrahospitalario.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Cierre',
+      title: 'Sentido del módulo',
+      instruction: 'Marca en verde ideas que resumen el objetivo de este módulo.',
+      items: [
+        { text: 'Brindar cuidados integrales y seguros al paciente internado', color: 'green' },
+        { text: 'Organizar el trabajo intrahospitalario de forma eficiente', color: 'green' },
+        { text: 'Minimizar la importancia de registros y protocolos', color: 'red' },
+        { text: 'Integrar al asistente como parte activa del equipo clínico', color: 'green' }
+      ],
+      tutor: 'Usá estos principios como guía diaria en la sala de internación.',
+      explanation: 'El módulo enfatiza seguridad, organización y trabajo en equipo en el contexto hospitalario.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+<script>
+/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
+let lastHuella = 0;
+
+document.addEventListener("mousemove", (e) => {
+    // SOLO cuando está visible la pantalla de selección
+    const inicio = document.getElementById("selectionScreen");
+    if (!inicio || inicio.style.display === "none") return;
+
+    const now = Date.now();
+    if (now - lastHuella < 140) return; // velocidad suave
+    lastHuella = now;
+
+    const huella = document.createElement("span");
+    huella.className = "huella";
+    huella.textContent = "🐾";
+
+    huella.style.left = (e.clientX + 4) + "px";
+    huella.style.top = (e.clientY + 4) + "px";
+
+    document.body.appendChild(huella);
+
+    setTimeout(() => {
+        huella.remove();
+    }, 2800);
+});
+</script>
+</body>
+</html>
