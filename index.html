@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD Manejo Intrahospitalario</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -332,33 +352,11 @@
             .fede-avatar-large { width: 80px; height: 80px; }
             .tutor-bubble::after { display: none; }
         }
-/* 🐾 HUELLAS SUAVES FICDE */
-.huella {
-    position: fixed;
-    pointer-events: none;
-    font-size: 22px;
-    opacity: 0.85;
-    z-index: 9999;
-    color: var(--ficde-naranja);
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
-    animation: huellaFade 2.8s ease-out forwards;
-}
-
-@keyframes huellaFade {
-    0% {
-        transform: scale(1) translateY(0);
-        opacity: 0.85;
-    }
-    100% {
-        transform: scale(0.75) translateY(24px);
-        opacity: 0;
-    }
-}
     </style>
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -385,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Introducción al Manejo Intrahospitalario</div>
+            <div class="module-tag">Módulo: Manejo Intrahospitalario</div>
         </header>
 
         <div id="selectionScreen">
@@ -401,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Rol del asistente, internación, higiene, confort y monitoreo básico de pacientes.</div>
+                    <div class="block-desc">Diferencias entre hospitalización y cuidados intensivos, equipamiento básico, definición de estatus epiléptico, presentación de crisis convulsivas, conceptos de falla renal aguda y el ABC del politraumatismo.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Prioridades, bioseguridad, dolor, fluidoterapia, registros y trabajo en equipo.</div>
+                    <div class="block-desc">Impacto económico de la UCI, riesgos de la fase descompensada en convulsiones, complicaciones metabólicas de la IRA, contraindicaciones de corticoides, fallas en la fluidoterapia y consecuencias de la uremia.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Descompensaciones, vómitos, catéter, aislamiento, caídas, visitas y errores de medicación.</div>
+                    <div class="block-desc">Manejo de lipidosis felina, atención de urgencias traumáticas, protocolos de administración de sedantes, identificación de enfermedades virales, conducta en aislamiento y diagnóstico diferencial de lesiones espinales.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Rutinas de turno, planillas, orden, higiene, entregas, autoevaluación y aprendizaje continuo.</div>
+                    <div class="block-desc">Organización del área de reanimación, técnicas de aplicación medicamentosa, dosificación de anticonvulsivantes, monitoreo de diuresis, procedimientos higiénicos y pasos del tratamiento renal intensivo.</div>
                 </div>
             </div>
         </div>
@@ -470,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -516,582 +514,552 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-        // ===== ACTIVIDADES: MÓDULO – INTRO AL MANEJO INTRAHOSPITALARIO =====
-const modules = {
-
-  // ===================== SÍNTESIS =====================
-  sintesis: [
-    {
-      type: 'traffic',
-      badge: 'Rol',
-      title: 'Rol del asistente intrahospitalario',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Colabora en el cuidado diario de los pacientes internados', color: 'green' },
-        { text: 'Es responsable de todas las decisiones médicas sin supervisión', color: 'red' },
-        { text: 'Registra parámetros, cambios clínicos y tratamientos realizados', color: 'green' },
-        { text: 'Su trabajo es solo administrativo y sin contacto con animales', color: 'red' }
-      ],
-      tutor: 'Ubicá tu rol como nexo entre el paciente, el tutor y el veterinario.',
-      explanation: 'El asistente intrahospitalario cumple funciones de cuidado directo, registro y apoyo al equipo clínico.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Internación',
-      title: 'Objetivos de la internación',
-      instruction: 'Selecciona objetivos básicos de la internación veterinaria.',
-      items: [
-        { text: 'Monitorizar de cerca la evolución del paciente', correct: true },
-        { text: 'Administrar tratamientos que requieren supervisión', correct: true },
-        { text: 'Mantener condiciones controladas de higiene y confort', correct: true },
-        { text: 'Realizar estudios y controles seriados', correct: true }
-      ],
-      tutor: 'Pensá la internación como un entorno controlado para cuidar y observar.',
-      explanation: 'La hospitalización permite un seguimiento estrecho y la aplicación de terapias complejas.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Higiene',
-      title: 'Higiene y bioseguridad en internación',
-      instruction: 'Marca en verde las ideas correctas.',
-      items: [
-        { text: 'La limpieza y desinfección regular reducen riesgo de infecciones', color: 'green' },
-        { text: 'No es necesario lavarse las manos entre pacientes', color: 'red' },
-        { text: 'Cada jaula o box debe limpiarse siguiendo un protocolo', color: 'green' },
-        { text: 'El material contaminado se maneja igual que la basura común', color: 'red' }
-      ],
-      tutor: 'Higiene y bioseguridad son la base del manejo intrahospitalario.',
-      explanation: 'El cumplimiento de normas de limpieza y protección personal es esencial en áreas de internación.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Confort',
-      title: 'Confort del paciente internado',
-      instruction: 'Selecciona aspectos que influyen en el bienestar del paciente.',
-      items: [
-        { text: 'Cama limpia y seca', correct: true },
-        { text: 'Temperatura ambiental adecuada', correct: true },
-        { text: 'Ruido y estrés ambiental controlados', correct: true },
-        { text: 'Acceso a agua fresca salvo que esté contraindicado', correct: true }
-      ],
-      tutor: 'El bienestar impacta directamente en la recuperación.',
-      explanation: 'El entorno físico y emocional del paciente internado debe ser cuidado de forma sistemática.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Signos vitales',
-      title: 'Control de parámetros básicos',
-      instruction: 'Marca en verde los controles habituales en internación.',
-      items: [
-        { text: 'Frecuencia cardíaca y respiratoria', color: 'green' },
-        { text: 'Temperatura corporal', color: 'green' },
-        { text: 'Color de mucosas y tiempo de relleno capilar', color: 'green' },
-        { text: 'Solo observar al animal “a ojo” sin mediciones', color: 'red' }
-      ],
-      tutor: 'Usá planillas o registros para seguir la evolución de estos parámetros.',
-      explanation: 'El monitoreo seriado permite detectar cambios sutiles pero relevantes.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Nutrición',
-      title: 'Alimentación en internación',
-      instruction: 'Selecciona enunciados correctos sobre alimentación hospitalaria.',
-      items: [
-        { text: 'Adaptar la dieta al tipo de enfermedad y a las indicaciones médicas', correct: true },
-        { text: 'Registrar apetito y cantidad consumida', correct: true },
-        { text: 'Respetar restricciones de dieta o ayuno cuando se indiquen', correct: true },
-        { text: 'Ofrecer cualquier alimento disponible sin consulta', correct: false }
-      ],
-      tutor: 'La alimentación es parte del tratamiento, no solo un “extra”.',
-      explanation: 'La nutrición adecuada forma parte del plan terapéutico del paciente internado.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Eliminaciones',
-      title: 'Control de eliminaciones',
-      instruction: 'Marca en verde las acciones correctas.',
-      items: [
-        { text: 'Registrar frecuencia y características de orina y heces', color: 'green' },
-        { text: 'Observar presencia de vómitos y su aspecto', color: 'green' },
-        { text: 'No anotar estos datos porque “son detalles menores”', color: 'red' },
-        { text: 'Informar cambios importantes al veterinario', color: 'green' }
-      ],
-      tutor: 'Las eliminaciones hablan del funcionamiento de varios sistemas.',
-      explanation: 'Cambios en orina, heces o vómitos suelen reflejar evolución del cuadro clínico.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Contención',
-      title: 'Contención física y emocional',
-      instruction: 'Selecciona prácticas adecuadas de contención.',
-      items: [
-        { text: 'Sujetar al animal con firmeza pero sin violencia', correct: true },
-        { text: 'Usar bozales o lazos cuando hay riesgo de mordedura', correct: true },
-        { text: 'Minimizar manipulaciones innecesarias', correct: true },
-        { text: 'Ignorar signos de miedo o estrés', correct: false }
-      ],
-      tutor: 'La contención correcta protege al animal y al equipo.',
-      explanation: 'El manejo amable y seguro reduce el estrés y los accidentes.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Comunicación',
-      title: 'Comunicación intrahospitalaria',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Registrar por escrito indicaciones y cambios de conducta', color: 'green' },
-        { text: 'Comunicar verbalmente hallazgos relevantes al veterinario', color: 'green' },
-        { text: 'Confiar en la memoria sin dejar constancia', color: 'red' },
-        { text: 'Usar un lenguaje claro y ordenado al transmitir información', color: 'green' }
-      ],
-      tutor: 'La buena comunicación evita errores y pérdidas de información.',
-      explanation: 'El trabajo en equipo se sostiene en registros y comunicación efectiva.'
-    }
-  ],
-
-  // ===================== ANÁLISIS CRÍTICO =====================
-  analisis: [
-    {
-      type: 'text',
-      badge: 'Observación',
-      title: 'Valor de la observación continua',
-      instruction: 'Explica por qué la observación frecuente del paciente internado puede detectar complicaciones antes de que sean graves.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('cambio') || v.includes('empeor') || v.includes('evoluc')) &&
-          (v.includes('tempran') || v.includes('antes') || v.includes('tiempo')) &&
-          (v.includes('obser') || v.includes('vigilan') || v.includes('control'))
-        );
-      },
-      tutor: 'Mencioná al menos un ejemplo de cambio sutil (apetito, conducta, respiración).',
-      explanation: 'La vigilancia constante permite intervenir precozmente ante signos de descompensación.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Errores',
-      title: 'Errores a evitar en internación',
-      instruction: 'Selecciona conductas que deben evitarse.',
-      items: [
-        { text: 'No verificar la identificación del paciente antes de medicar', correct: true },
-        { text: 'Olvidar registrar la administración de medicamentos', correct: true },
-        { text: 'Dejar puertas o jaulas mal cerradas', correct: true },
-        { text: 'Comprobar órdenes e indicaciones antes de actuar', correct: false }
-      ],
-      tutor: 'Muchos problemas se previenen con hábitos de verificación y registro.',
-      explanation: 'La internación exige rigor en identificación, seguridad y documentación.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Bioseguridad',
-      title: 'Riesgo de transmisión cruzada',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'La falta de higiene de manos facilita infecciones cruzadas', color: 'green' },
-        { text: 'Compartir mantas y utensilios sin lavado puede transmitir agentes', color: 'green' },
-        { text: 'Las áreas de aislamiento requieren protocolos especiales', color: 'green' },
-        { text: 'No hay problema en pasar de un paciente a otro sin cambiar guantes', color: 'red' }
-      ],
-      tutor: 'Pensá en cada paciente como potencial fuente y receptor de patógenos.',
-      explanation: 'Las medidas de bioseguridad son clave para proteger a pacientes vulnerables.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Dolor',
-      title: 'Detección de dolor en internación',
-      instruction: 'Selecciona signos que pueden sugerir dolor en un paciente hospitalizado.',
-      items: [
-        { text: 'Inquietud o incapacidad para descansar', correct: true },
-        { text: 'Quejidos, gemidos o vocalización anormal', correct: true },
-        { text: 'Posturas antálgicas o protección de una zona', correct: true },
-        { text: 'Agresividad repentina al manipularlo', correct: true }
-      ],
-      tutor: 'El dolor no siempre se expresa con “llanto”; mirá conducta y postura.',
-      explanation: 'La evaluación del dolor permite ajustar el plan analgésico.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Fluidoterapia',
-      title: 'Control de pacientes con fluidos',
-      instruction: 'Marca en verde las prácticas correctas.',
-      items: [
-        { text: 'Revisar con frecuencia el sitio de venoclisis', color: 'green' },
-        { text: 'Controlar la velocidad de goteo según indicación', color: 'green' },
-        { text: 'Ignorar signos de inflamación o dolor en la pata', color: 'red' },
-        { text: 'Registrar volumen administrado y cambios en el paciente', color: 'green' }
-      ],
-      tutor: 'La fluidoterapia mal controlada puede causar tanto déficit como sobrecarga.',
-      explanation: 'Los pacientes con sueros requieren vigilancia específica y sistemática.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Estrés',
-      title: 'Reducción del estrés intrahospitalario',
-      instruction: 'Selecciona medidas que ayudan a reducir el estrés de los animales internados.',
-      items: [
-        { text: 'Evitar ruidos intensos y manipulaciones bruscas', correct: true },
-        { text: 'Ofrecer refugios visuales o mantas cuando sea posible', correct: true },
-        { text: 'Mantener rutinas de alimentación y limpieza lo más predecibles posible', correct: true },
-        { text: 'Permitir visitas controladas del tutor cuando el protocolo lo permite', correct: true }
-      ],
-      tutor: 'Menos estrés suele traducirse en mejor recuperación.',
-      explanation: 'El ambiente hospitalario debe adaptarse para reducir el miedo y la ansiedad.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Comunicación con tutores',
-      title: 'Información sobre la internación',
-      instruction: 'Marca en verde prácticas adecuadas al hablar con tutores.',
-      items: [
-        { text: 'Explicar de forma sencilla cómo se controla al paciente', color: 'green' },
-        { text: 'Responder dudas dentro del marco de tus funciones', color: 'green' },
-        { text: 'Dar diagnósticos o pronósticos por cuenta propia', color: 'red' },
-        { text: 'Transmitir al veterinario las inquietudes del tutor', color: 'green' }
-      ],
-      tutor: 'Tu rol comunicador es importante, pero siempre dentro de tus límites profesionales.',
-      explanation: 'La relación con el tutor se construye con información clara y honesta.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Registros',
-      title: 'Calidad de los registros',
-      instruction: 'Selecciona características de un buen registro intrahospitalario.',
-      items: [
-        { text: 'Claro y legible', correct: true },
-        { text: 'Cronológico y actualizado', correct: true },
-        { text: 'Objetivo y descriptivo', correct: true },
-        { text: 'Incluye firma o iniciales del responsable', correct: true }
-      ],
-      tutor: 'Recordá: lo que no está escrito “no existe” a nivel clínico y legal.',
-      explanation: 'Los registros son herramientas de trabajo, comunicación y responsabilidad profesional.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Prioridades',
-      title: 'Organizar el trabajo en sala',
-      instruction: 'Marca en verde los criterios adecuados para organizar tareas.',
-      items: [
-        { text: 'Atender primero a pacientes más críticos o inestables', color: 'green' },
-        { text: 'Revisar horarios de medicación y fluidoterapia', color: 'green' },
-        { text: 'Elegir tareas al azar sin priorizar', color: 'red' },
-        { text: 'Coordinar con el equipo para distribuir responsabilidades', color: 'green' }
-      ],
-      tutor: 'Un buen orden de tareas reduce omisiones y retrasos en tratamientos.',
-      explanation: 'La priorización se basa en la gravedad y los tiempos pautados de intervención.'
-    },
-    {
-      type: 'text',
-      badge: 'Rol asistente',
-      title: 'Aporte del asistente en internación',
-      instruction: 'Describe brevemente cómo el asistente puede mejorar la calidad del manejo intrahospitalario.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('obser') || v.includes('registro') || v.includes('vigilan')) &&
-          (v.includes('cuidado') || v.includes('bienestar') || v.includes('confort')) &&
-          (v.includes('equipo') || v.includes('comunic') || v.includes('veterin'))
-        );
-      },
-      tutor: 'Pensá en cuidado directo, registro, comunicación y cumplimiento de protocolos.',
-      explanation: 'El asistente es pieza central en la ejecución cotidiana del plan de internación.'
-    }
-  ],
-
-  // ===================== ESCENARIOS =====================
-  escenarios: [
-    {
-      type: 'text',
-      badge: 'Empeoramiento',
-      title: 'Paciente que se descompensa',
-      instruction: 'Un perro internado por gastroenteritis comienza a mostrar mucosas pálidas y pulso débil. Describe qué harías y qué datos registrarías antes y durante la comunicación al veterinario.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('signo') || v.includes('vital') || v.includes('frecuen') || v.includes('mucosa')) &&
-          (v.includes('registr') || v.includes('anot')) &&
-          (v.includes('avis') || v.includes('comunic') || v.includes('inform'))
-        );
-      },
-      tutor: 'Mencioná signos vitales, cambios respecto a controles previos y hora del hallazgo.',
-      explanation: 'Los cambios bruscos en internación deben detectarse y comunicarse de inmediato.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Fuga',
-      title: 'Animal que intenta escapar',
-      instruction: 'Un gato hospitalizado intenta salir cada vez que abrís la jaula. Marca en verde las acciones adecuadas.',
-      items: [
-        { text: 'Abrir la puerta solo lo necesario para maniobrar', color: 'green' },
-        { text: 'Usar técnicas de contención seguras y calmas', color: 'green' },
-        { text: 'Dejar la puerta abierta para que “se calme solo”', color: 'red' },
-        { text: 'Valorar si necesita un box más adecuado o enriquecido', color: 'green' }
-      ],
-      tutor: 'La seguridad del paciente incluye prevenir fugas y caídas.',
-      explanation: 'Los animales internados pueden intentar huir por miedo o estrés, aumentando el riesgo de accidentes.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Vómitos',
-      title: 'Vómitos en un paciente internado',
-      instruction: 'Un perro hospitalizado vomita varias veces. Selecciona acciones lógicas.',
-      items: [
-        { text: 'Registrar número de episodios, aspecto y contenido del vómito', correct: true },
-        { text: 'Retirar temporalmente el alimento hasta recibir indicaciones', correct: true },
-        { text: 'Limpiar al paciente y el entorno para evitar aspiraciones y contaminación', correct: true },
-        { text: 'Avisar al veterinario sobre la nueva situación', correct: true }
-      ],
-      tutor: 'No naturalices el vómito en internación; siempre tiene relevancia clínica.',
-      explanation: 'Los vómitos repetidos pueden indicar empeoramiento o efectos de tratamientos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Catéter',
-      title: 'Problemas en el sitio de venoclisis',
-      instruction: 'Notás que la zona donde entra el catéter IV está inflamada y dolorosa. Marca en verde las acciones correctas.',
-      items: [
-        { text: 'Detener o ralentizar la infusión según protocolo local', color: 'green' },
-        { text: 'Avisar de inmediato al veterinario o responsable', color: 'green' },
-        { text: 'Ignorar el hallazgo porque el suero sigue goteando', color: 'red' },
-        { text: 'Registrar el cambio en la ficha', color: 'green' }
-      ],
-      tutor: 'La extravasación o flebitis deben resolverse cuanto antes para evitar complicaciones.',
-      explanation: 'Los catéteres requieren inspección frecuente del sitio de inserción.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Inapetencia',
-      title: 'Paciente que no quiere comer',
-      instruction: 'Un gato internado deja de comer de un día para otro. Selecciona pasos razonables.',
-      items: [
-        { text: 'Anotar la disminución del apetito', correct: true },
-        { text: 'Ofrecer el alimento en un ambiente tranquilo', correct: true },
-        { text: 'Probar con comida más palatable si está permitido', correct: true },
-        { text: 'Comentar el cambio con el veterinario para reevaluación', correct: true }
-      ],
-      tutor: 'El apetito es un buen indicador de cómo se siente el paciente.',
-      explanation: 'La anorexia en internación puede indicar dolor, náuseas o progresión de la enfermedad.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Pacientes contagiosos',
-      title: 'Manejo de aislamiento',
-      instruction: 'Un perro con enfermedad altamente contagiosa está aislado. Marca en verde las prácticas correctas.',
-      items: [
-        { text: 'Usar ropa y guantes exclusivos para su box', color: 'green' },
-        { text: 'Ingresar a su jaula después de atender a los animales sanos', color: 'green' },
-        { text: 'Usar el mismo material sin desinfección para todos', color: 'red' },
-        { text: 'Desinfectar cuidadosamente al salir del box', color: 'green' }
-      ],
-      tutor: 'Pensá en “no sacar nada contaminado” del área de aislamiento.',
-      explanation: 'El aislamiento protege al resto de los pacientes y al personal.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Dolor posquirúrgico',
-      title: 'Perro inquieto tras cirugía',
-      instruction: 'Un perro posquirúrgico está muy inquieto y gime. Selecciona respuestas correctas.',
-      items: [
-        { text: 'Evaluar postura, respiración y signos de dolor', correct: true },
-        { text: 'Comprobar vendajes y zona de la herida', correct: true },
-        { text: 'Registrar los hallazgos y hora de inicio', correct: true },
-        { text: 'Avisar al veterinario para posible ajuste de analgesia', correct: true }
-      ],
-      tutor: 'El control del dolor es una parte central del manejo intrahospitalario.',
-      explanation: 'La inquietud posoperatoria a menudo refleja dolor o incomodidad.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Caída',
-      title: 'Caída dentro de la sala',
-      instruction: 'Un perro internado se cae de la camilla. Marca en verde las acciones adecuadas.',
-      items: [
-        { text: 'Evaluar si hay cojeras, dolor o cambios de conducta', color: 'green' },
-        { text: 'Registrar el incidente de forma detallada', color: 'green' },
-        { text: 'No informar a nadie si “parece estar bien”', color: 'red' },
-        { text: 'Avisar al veterinario y seguir las indicaciones de revisión', color: 'green' }
-      ],
-      tutor: 'Los incidentes deben asumirse con transparencia y manejo responsable.',
-      explanation: 'Una caída puede provocar lesiones ocultas que requieren evaluación profesional.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Tutor',
-      title: 'Visitas de tutores',
-      instruction: 'Durante la visita de un tutor, selecciona buenas prácticas.',
-      items: [
-        { text: 'Explicar normas de higiene y contacto con el animal', correct: true },
-        { text: 'Supervisar el manejo para evitar desconexión de sueros o equipos', correct: true },
-        { text: 'Proteger la intimidad de otros pacientes', correct: true },
-        { text: 'Responder dudas sobre cuidados generales, derivando las médicas al veterinario', correct: true }
-      ],
-      tutor: 'Las visitas pueden ser beneficiosas si se gestionan correctamente.',
-      explanation: 'La presencia del tutor puede reducir estrés pero requiere control del entorno.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Errores de medicación',
-      title: 'Dosis omitida o duplicada',
-      instruction: 'Detectás que un medicamento no se administró en el horario indicado. Marca en verde las acciones correctas.',
-      items: [
-        { text: 'Registrar el error en la hoja de medicación', color: 'green' },
-        { text: 'Informar de inmediato al veterinario o responsable', color: 'green' },
-        { text: 'Modificar por tu cuenta el horario sin avisar', color: 'red' },
-        { text: 'Revisar qué pasó para prevenir nuevos errores', color: 'green' }
-      ],
-      tutor: 'La gestión transparente de errores mejora la seguridad del paciente.',
-      explanation: 'Las omisiones o duplicaciones deben reconocerse y corregirse con protocolos claros.'
-    }
-  ],
-
-  // ===================== PRÁCTICA =====================
-  practica: [
-    {
-      type: 'checklist',
-      badge: 'Rutina',
-      title: 'Rutina de inicio de turno',
-      instruction: 'Selecciona acciones que deberían estar en tu rutina al iniciar el turno.',
-      items: [
-        { text: 'Revisar todos los pacientes y sus planillas', correct: true },
-        { text: 'Verificar sueros, bombas y medicaciones próximas', correct: true },
-        { text: 'Comprobar orden y limpieza general de la sala', correct: true },
-        { text: 'Aclarar dudas de indicaciones con el equipo', correct: true }
-      ],
-      tutor: 'Un buen comienzo de turno marca el ritmo de todo el día.',
-      explanation: 'La organización inicial reduce errores y olvidos durante la jornada.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Check rápido',
-      title: 'Chequeo rápido paciente por paciente',
-      instruction: 'Marca en verde elementos de un chequeo breve durante el día.',
-      items: [
-        { text: 'Aspecto general y nivel de conciencia', color: 'green' },
-        { text: 'Respiración, mucosas y postura', color: 'green' },
-        { text: 'Estado de jaula, cama y fluidos', color: 'green' },
-        { text: 'Evitar mirar detalles para ahorrar tiempo', color: 'red' }
-      ],
-      tutor: 'Pequeños chequeos frecuentes valen más que uno muy largo y aislado.',
-      explanation: 'Los controles intermitentes permiten ajustar cuidados de forma dinámica.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Planillas',
-      title: 'Uso de planillas de control',
-      instruction: 'Selecciona buenas prácticas al usar planillas intrahospitalarias.',
-      items: [
-        { text: 'Completar datos inmediatamente después de cada procedimiento', correct: true },
-        { text: 'Usar un formato uniforme acordado por el equipo', correct: true },
-        { text: 'Evitar tachaduras confusas y aclarar correcciones', correct: true },
-        { text: 'Dejar espacios en blanco “para completar luego”', correct: false }
-      ],
-      tutor: 'Las planillas son herramientas vivas que deben estar siempre actualizadas.',
-      explanation: 'El registro en tiempo real evita lagunas de información.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Orden',
-      title: 'Organizar jaulas y boxes',
-      instruction: 'Marca en verde prácticas correctas.',
-      items: [
-        { text: 'Etiquetar cada jaula con datos del paciente y precauciones especiales', color: 'green' },
-        { text: 'Separar en lo posible pacientes contagiosos de los demás', color: 'green' },
-        { text: 'Guardar material sucio en la misma zona que el limpio', color: 'red' },
-        { text: 'Revisar que puertas y cierres estén firmes', color: 'green' }
-      ],
-      tutor: 'El orden físico de la sala facilita un trabajo seguro y eficiente.',
-      explanation: 'La organización espacial influye en bioseguridad y flujo de trabajo.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Higiene paciente',
-      title: 'Higiene y confort del paciente',
-      instruction: 'Selecciona cuidados básicos de higiene en internación.',
-      items: [
-        { text: 'Cambiar mantas o empapadores sucios', correct: true },
-        { text: 'Limpiar zonas con orina, heces o secreciones', correct: true },
-        { text: 'Cepillar o acomodar el pelaje si está permitido', correct: true },
-        { text: 'Secar bien al animal después de limpiezas húmedas', correct: true }
-      ],
-      tutor: 'Un paciente limpio es un paciente más cómodo y menos propenso a infecciones.',
-      explanation: 'La higiene corporal y del entorno forma parte del cuidado integral.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Checklist salida',
-      title: 'Revisión antes del fin de turno',
-      instruction: 'Marca en verde aspectos que deberías revisar antes de entregar el turno.',
-      items: [
-        { text: 'Que todas las medicaciones del turno estén registradas', color: 'green' },
-        { text: 'Que las planillas de signos vitales estén completas', color: 'green' },
-        { text: 'Dejar sueros y bombas sin revisar para el turno siguiente', color: 'red' },
-        { text: 'Informar verbalmente cambios importantes al próximo turno', color: 'green' }
-      ],
-      tutor: 'La continuidad del cuidado depende de una buena entrega de turno.',
-      explanation: 'Cada cambio de turno es un punto crítico en la transmisión de información.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Autoevaluación',
-      title: 'Autoevaluación del propio trabajo',
-      instruction: 'Selecciona preguntas útiles para revisar tu desempeño diario.',
-      items: [
-        { text: '¿Registré todo lo que hice y observé?', correct: true },
-        { text: '¿Priorizé bien las tareas según la gravedad?', correct: true },
-        { text: '¿Respeté las normas de bioseguridad?', correct: true },
-        { text: '¿Comuniqué todas las dudas y hallazgos relevantes?', correct: true }
-      ],
-      tutor: 'La autocrítica constructiva te ayuda a crecer como profesional.',
-      explanation: 'Revisar el propio trabajo mejora la calidad del cuidado intrahospitalario.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Trabajo en equipo',
-      title: 'Integración en el equipo',
-      instruction: 'Marca en verde actitudes que favorecen el trabajo en equipo.',
-      items: [
-        { text: 'Compartir información clara y oportuna', color: 'green' },
-        { text: 'Pedir ayuda cuando una tarea excede tus capacidades', color: 'green' },
-        { text: 'Criticar a otros frente a tutores o pacientes', color: 'red' },
-        { text: 'Respetar los roles y funciones de cada integrante', color: 'green' }
-      ],
-      tutor: 'Un buen clima de equipo repercute en mejores cuidados para los pacientes.',
-      explanation: 'La colaboración y el respeto mutuo son esenciales en internación.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Aprendizaje',
-      title: 'Seguir aprendiendo en internación',
-      instruction: 'Selecciona estrategias para seguir mejorando en manejo intrahospitalario.',
-      items: [
-        { text: 'Revisar casos con el veterinario y preguntar dudas', correct: true },
-        { text: 'Leer protocolos y actualizaciones del servicio', correct: true },
-        { text: 'Observar cómo otros compañeros experimentados organizan su trabajo', correct: true },
-        { text: 'Desentenderse de las oportunidades de formación', correct: false }
-      ],
-      tutor: 'Cada guardia es una oportunidad de aprendizaje clínico y organizativo.',
-      explanation: 'El desarrollo profesional continuo fortalece la calidad del cuidado intrahospitalario.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Cierre',
-      title: 'Sentido del módulo',
-      instruction: 'Marca en verde ideas que resumen el objetivo de este módulo.',
-      items: [
-        { text: 'Brindar cuidados integrales y seguros al paciente internado', color: 'green' },
-        { text: 'Organizar el trabajo intrahospitalario de forma eficiente', color: 'green' },
-        { text: 'Minimizar la importancia de registros y protocolos', color: 'red' },
-        { text: 'Integrar al asistente como parte activa del equipo clínico', color: 'green' }
-      ],
-      tutor: 'Usá estos principios como guía diaria en la sala de internación.',
-      explanation: 'El módulo enfatiza seguridad, organización y trabajo en equipo en el contexto hospitalario.'
-    }
-  ]
-};
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'fundamentos de internación',
+                    title: 'niveles de atención hospitalaria',
+                    instruction: 'explica la diferencia fundamental entre la hospitalización general y el manejo del paciente crítico según la gravedad del caso.',
+                    tutor: 'observa si el proceso del animal requiere una terapia de soporte simple o un manejo constante por riesgo de muerte.',
+                    explanation: 'la hospitalización general trata procesos leves, mientras que los cuidados intensivos se enfocan en pacientes críticos con riesgo vital.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['hospitalizacion', 'intensivos', 'vital'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'neurología de urgencia',
+                    title: 'concepto de estatus epiléptico',
+                    instruction: 'define qué es un estatus epiléptico y por qué se considera una de las mayores prioridades en la clínica diaria.',
+                    tutor: 'busca la condición donde las crisis se repiten sin que el animal logre despertar entre ellas.',
+                    explanation: 'el estatus epiléptico es una actividad convulsiva continua sin recuperación de la conciencia, siendo una urgencia veterinaria inmediata.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['convulsiva', 'conciencia', 'urgencia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'infraestructura técnica',
+                    title: 'equipamiento específico de UCI',
+                    instruction: 'identifica los insumos y aparatos especializados que deben estar disponibles en una unidad de cuidados intensivos funcional.',
+                    items: [
+                        { text: 'Bombas de perfusión', correct: true },
+                        { text: 'Laringoscopio', correct: true },
+                        { text: 'Sondas de nutrición enteral', correct: true },
+                        { text: 'Concentradores de oxígeno', correct: true },
+                        { text: 'Juguetes de gama para morder', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los elementos que permiten la administración precisa de fármacos y el soporte respiratorio avanzado.',
+                    explanation: 'la UCI requiere bombas de perfusión, sondas de nutrición y soporte de oxígeno para el manejo de casos graves.'
+                },
+                {
+                    type: 'text',
+                    badge: 'fisiopatología renal',
+                    title: 'definición de insuficiencia renal aguda (IRA)',
+                    instruction: 'explica el concepto de IRA considerando el tiempo de instauración y la pérdida de capacidades del órgano.',
+                    tutor: 'reflexiona sobre la rapidez con la que el riñón deja de filtrar y regular el medio interno del animal.',
+                    explanation: 'la IRA es la incapacidad del riñón para mantener sus funciones excretoras e instaurada en un periodo de horas o días.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['funciones', 'excretoras', 'horas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'manifestaciones clínicas',
+                    title: 'clasificación de crisis convulsivas',
+                    instruction: 'Completar la frase:<br><br>las crisis ______ involucran múltiples grupos musculares, mientras que las ______ afectan solo regiones específicas del cuerpo.',
+                    blanks: ['generalizadas', 'parciales'],
+                    tutor: 'diferencia entre el compromiso total del organismo y la afectación de uno o varios grupos musculares aislados.',
+                    explanation: 'las crisis generalizadas o parciales se identifican según la extensión de los grupos musculares afectados en el paciente.'
+                },
+                {
+                    type: 'text',
+                    badge: 'medicina de emergencia',
+                    title: 'el protocolo ABC de la urgencia',
+                    instruction: 'describe los pasos iniciales obligatorios que se deben ejecutar al ingresar un animal que ha sufrido un trauma grave.',
+                    tutor: 'sigue el orden prioritario que garantiza la oxigenación y la estabilidad hemodinámica inmediata.',
+                    explanation: 'el protocolo asegura una vía aérea libre, soporte de la función respiratoria y control de la circulación sistémica.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['via', 'respiratoria', 'circulacion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'trastornos digestivos',
+                    title: 'causas comunes de gastritis aguda',
+                    instruction: 'selecciona los factores que pueden desencadenar una inflamación súbita del estómago en perros y gatos.',
+                    items: [
+                        { text: 'Alimentos descompuestos', correct: true },
+                        { text: 'Agentes virales o bacterianos', correct: true },
+                        { text: 'Ingesta de plantas tóxicas (Potus)', correct: true },
+                        { text: 'AINES', correct: true },
+                        { text: 'Dieta rica en fibra natural', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca irritantes químicos, biológicos o dietarios que lesionen la mucosa gástrica de forma rápida.',
+                    explanation: 'la gastritis aguda surge por alimentos descompuestos, sustancias tóxicas o el uso inadecuado de fármacos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'zonificación hospitalaria',
+                    title: 'áreas críticas de la unidad',
+                    instruction: 'puntualiza qué sectores específicos componen la distribución ideal de un internado veterinario para optimizar el trabajo.',
+                    tutor: 'identifica los espacios destinados al alojamiento, las pruebas complementarias y la atención de paros cardíacos.',
+                    explanation: 'el diseño incluye salas de boxes, un laboratorio propio y un área de reanimación equipada para RCP.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['boxes', 'laboratorio', 'reanimacion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'bienestar por especies',
+                    title: 'requerimientos de boxes caninos y felinos',
+                    instruction: 'Marca afirmaciones correctas sobre las instalaciones de hospitalización.',
+                    items: [
+                        { text: 'El box felino debe estar aislado visual y auditivamente.', color: 'green' },
+                        { text: 'Las zaleas son paños para facilitar la recolección de heces.', color: 'green' },
+                        { text: 'Las jaulas para gatos deben situarse directamente en el suelo.', color: 'red' },
+                        { text: 'El modelo "libre de barrotes" es recomendable para caninos.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'considera la sensibilidad sensorial de los gatos y la necesidad de higiene y confort en los perros.',
+                    explanation: 'los boxes deben estar adaptados a cada especie, elevando los felinos y usando zaleas para la higiene.'
+                },
+                {
+                    type: 'text',
+                    badge: 'cuidado asistencial',
+                    title: 'importancia del factor emocional',
+                    instruction: 'fundamenta por qué el asistente debe empatizar con el paciente hospitalizado más allá de los procedimientos técnicos.',
+                    tutor: 'piensa en el impacto que tiene el afecto y el contacto suave en un animal que está lejos de su hogar.',
+                    explanation: 'el asistente debe empatizar con el animal lejos de su familia, pues el afecto favorece su recuperación.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['familia', 'recuperacion', 'empatizar'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'gestión de salud',
+                    title: 'barreras para la implementación de UCI',
+                    instruction: 'analiza por qué muchos centros veterinarios unifican la hospitalización general con la de cuidados críticos a pesar de ser diferentes.',
+                    tutor: 'reflexiona sobre la inversión necesaria en tecnología y materiales para sostener una unidad avanzada.',
+                    explanation: 'la unificación ocurre por el alto costo económico de los materiales y el equipamiento específico recomendado.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['costo', 'economico', 'equipamiento'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'deterioro fisiológico',
+                    title: 'riesgos de la fase descompensada en estatus',
+                    instruction: 'explica qué complicaciones severas ocurren en el organismo si una convulsión supera los 40 minutos de duración.',
+                    tutor: 'observa cómo fallan el corazón, los pulmones y el cerebro cuando se agotan las reservas de energía.',
+                    explanation: 'la fase descompensada genera hipoxemia, arritmias cardíacas y un edema pulmonar o cerebral muy grave.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['hipoxemia', 'edema', 'arritmias'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'desequilibrio sistémico',
+                    title: 'consecuencias clínicas de la IRA',
+                    instruction: 'identifica las alteraciones que se producen como consecuencia de la vasoconstricción y la falta de filtración renal.',
+                    items: [
+                        { text: 'Acidosis metabólica', correct: true },
+                        { text: 'Hiperpotasemia (K elevado)', correct: true },
+                        { text: 'Diuresis inadecuada', correct: true },
+                        { text: 'Aumento de la capacidad endocrina', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los fallos en la eliminación de protones, potasio y la producción insuficiente de orina.',
+                    explanation: 'la IRA provoca acidosis, hiperpotasemia y una diuresis inadecuada que compromete la vida del animal.'
+                },
+                {
+                    type: 'text',
+                    badge: 'farmacología crítica',
+                    title: 'contraindicaciones en trauma craneano',
+                    instruction: 'juzga el uso de corticoides en pacientes que han sufrido un traumatismo encefálico según la evidencia actual.',
+                    tutor: 'recuerda que el objetivo es bajar la presión intracraneana y desinflamar sin causar daños colaterales.',
+                    explanation: 'los corticoides están contraindicados en trauma encefálico porque no dan beneficio y se demostró que perjudican.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['contraindicados', 'perjudican', 'beneficio'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'etiología renal',
+                    title: 'causas de la IRA prerrenal',
+                    instruction: 'Completar la frase:<br><br>la falla prerrenal se asocia a una ______ prolongada o a una ______ que comprometen la presión de filtración.',
+                    blanks: ['hipotensión', 'hipovolemia'],
+                    tutor: 'piensa en situaciones de hemorragia o deshidratación severa que disminuyen el flujo de sangre al riñón.',
+                    explanation: 'la hipotensión o hipovolemia causan isquemia renal, derivando en una falla aguda si no se corrigen.'
+                },
+                {
+                    type: 'text',
+                    badge: 'farmacovigilancia',
+                    title: 'efectos adversos del fenobarbital',
+                    instruction: 'detalla las manifestaciones que el dueño puede observar en un animal que inicia tratamiento crónico con este anticonvulsivante.',
+                    tutor: 'asocia el fármaco con el aumento excesivo de la sed, el hambre y la cantidad de orina.',
+                    explanation: 'el tratamiento con fenobarbital suele causar polidipsia, polifagia y poliuria de forma transitoria o persistente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['polidipsia', 'polifagia', 'poliuria'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'errores de manejo',
+                    title: 'signos de sobrehidratación',
+                    instruction: 'selecciona los signos físicos que alertan al asistente sobre un exceso de líquidos administrados por vía intravenosa.',
+                    items: [
+                        { text: 'Taquicardia', correct: true },
+                        { text: 'Quemosis (edema de conjuntiva)', correct: true },
+                        { text: 'Descarga nasal', correct: true },
+                        { text: 'Aumento del apetito', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'visualiza la acumulación de líquido en mucosas y el esfuerzo del corazón por bombear el volumen extra.',
+                    explanation: 'la sobrehidratación se manifiesta con taquicardia, quemosis y descarga nasal indicando riesgo de edema.'
+                },
+                {
+                    type: 'text',
+                    badge: 'pronóstico vital',
+                    title: 'letalidad por uremia aguda',
+                    instruction: 'fundamenta por qué la mayoría de los pacientes con IRA que no reciben tratamiento fallecen en menos de una semana.',
+                    tutor: 'considera la acumulación de desechos en sangre y su impacto en todos los sistemas del cuerpo.',
+                    explanation: 'la mayoría de pacientes mueren por la uremia debido a los efectos tóxicos que esta genera.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['muerte', 'efectos', 'toxicos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'examen de urgencia',
+                    title: 'interpretación del color de mucosas',
+                    instruction: 'Marca afirmaciones sobre la valoración visual en politrauma.',
+                    items: [
+                        { text: 'Las mucosas cianóticas indican mala oxigenación.', color: 'green' },
+                        { text: 'El color pálido puede sugerir una hemorragia interna.', color: 'green' },
+                        { text: 'Las mucosas rosas intensas son signo de shock severo.', color: 'red' },
+                        { text: 'El color amarillento indica exclusivamente trauma espinal.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia el azul con la falta de aire y el blanco con la pérdida de volumen sanguíneo.',
+                    explanation: 'el color de las mucosas permite detectar falta de oxigenación o una posible hemorragia interna.'
+                },
+                {
+                    type: 'text',
+                    badge: 'seguridad térmica',
+                    title: 'riesgos en la corrección de hipertermia',
+                    instruction: 'analiza por qué no se debe bajar la temperatura de un paciente convulsivo a menos de 39,5 °C de forma activa.',
+                    tutor: 'reflexiona sobre la inestabilidad metabólica que ocurre cuando el cuerpo se enfría demasiado rápido.',
+                    explanation: 'bajarla más de 39,5 °C puede causar una hipotermia activa con trastornos metabólicos más severos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['hipotermia', 'trastornos', 'severos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'nutrición en críticos',
+                    title: 'riesgo de ayuno en felinos',
+                    instruction: 'relata qué medida técnica debe tomar el equipo si un gato hospitalizado pasa más de 72 horas sin ingerir alimento.',
+                    tutor: 'considera el órgano que se daña por el exceso de grasas cuando el gato deja de comer por varios días.',
+                    explanation: 'se debe colocar una sonda nasogástrica o esofágica para evitar el desarrollo de una lipidosis hepática.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['sonda', 'lipidosis', 'hepatica'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'manejo de campo',
+                    title: 'primeros auxilios en atropellados',
+                    instruction: 'Marca las acciones prioritarias ante un perro politraumatizado recién ingresado.',
+                    items: [
+                        { text: 'Inmovilizar al paciente de manera inmediata.', color: 'green' },
+                        { text: 'Mover al animal bruscamente para revisar su espalda.', color: 'red' },
+                        { text: 'Canalizar una vía central para administración de fluidos.', color: 'green' },
+                        { text: 'Colocar oxígeno con máscara si la respiración es dificultosa.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'prioriza la estabilización de los sistemas vitales y evita movimientos que agraven lesiones óseas.',
+                    explanation: 'se debe inmovilizar al paciente y asegurar el ABC mediante vía central y oxígeno.'
+                },
+                {
+                    type: 'text',
+                    badge: 'protocolo anticonvulsivo',
+                    title: 'administración secuencial de fármacos',
+                    instruction: 'describe el esquema de medicación para un perro con estatus epiléptico que no responde al primer bolo de Diazepam.',
+                    tutor: 'diferencia entre el fármaco de acción inmediata y el que requiere un tiempo de espera para estabilizar al animal.',
+                    explanation: 'se repiten bolos de diazepam mientras se inicia el fenobarbital, considerando su periodo de latencia.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['bolos', 'latencia', 'fenobarbital'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'identificación de infecciosas',
+                    title: 'signos clínicos de Parvovirosis',
+                    instruction: 'un cachorro ingresa con decaimiento severo. Identifica los síntomas característicos de esta enteritis viral.',
+                    items: [
+                        { text: 'Vómitos persistentes', correct: true },
+                        { text: 'Diarrea con sangre', correct: true },
+                        { text: 'Leucopenia marcada (glóbulos blancos bajos)', correct: true },
+                        { text: 'Apetito voraz súbito', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las señales de deshidratación hemorrágica y la caída de las defensas en los análisis de sangre.',
+                    explanation: 'el Parvovirus causa vómitos y diarrea con sangre acompañados de una leucopenia severa.'
+                },
+                {
+                    type: 'text',
+                    badge: 'bioseguridad institucional',
+                    title: 'manejo del personal en aislamiento',
+                    instruction: 'relata las normas de conducta para el profesional encargado de la sala de enfermedades infecciosas.',
+                    tutor: 'visualiza la ropa especial y la prohibición de transitar por otras áreas del hospital.',
+                    explanation: 'el profesional no debe pasar a otras áreas para no ser fuente de contagio, debiendo cambiarse previamente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['fuente', 'contagio', 'cambiarse'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'fluidoterapia de elección',
+                    title: 'hidratación en gastritis aguda',
+                    instruction: 'Marca afirmaciones sobre los sueros recomendados ante vómitos profusos.',
+                    items: [
+                        { text: 'La solución fisiológica (NaCl 0,9%) es la elección inicial.', color: 'green' },
+                        { text: 'Se debe agregar dextrosa al 5% para aportar energía.', color: 'green' },
+                        { text: 'El Ringer Lactato es el fluido de segunda elección.', color: 'green' },
+                        { text: 'El agua por vía oral es suficiente para rehidratar.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia la pérdida de electrolitos por el vómito con la necesidad de reposición iónica y calórica.',
+                    explanation: 'se utiliza fisiológica con dextrosa seguida de Ringer lactato para restablecer el balance.'
+                },
+                {
+                    type: 'text',
+                    badge: 'monitoreo de pacientes crónicos',
+                    title: 'seguimiento del tratamiento con fenobarbital',
+                    instruction: 'explica qué procedimiento se debe realizar si un paciente bajo tratamiento crónico presenta nuevas crisis tras un mes.',
+                    tutor: 'considera el ajuste porcentual de la medicación y el estudio de sangre necesario para medir niveles.',
+                    explanation: 'se puede incrementar la dosis un 25% tras medir la fenobarbitalemia en sangre.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['dosis', 'incrementar', 'fenobarbitalemia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'analítica diagnóstica',
+                    title: 'perfil laboratorial de la IRA',
+                    instruction: 'selecciona los hallazgos en sangre y orina que confirman una falla renal aguda en el perro.',
+                    items: [
+                        { text: 'Urea y creatinina elevadas', correct: true },
+                        { text: 'Potasio aumentado (hiperpotasemia)', correct: true },
+                        { text: 'Presencia de cilindros o cristales en orina', correct: true },
+                        { text: 'Glucosa baja permanente', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los parámetros de desecho nitrogenado y los electrolitos que el riñón ya no puede filtrar.',
+                    explanation: 'el diagnóstico de IRA se confirma por urea, creatinina y potasio elevados con sedimento en orina.'
+                },
+                {
+                    type: 'text',
+                    badge: 'neuroprotección en trauma',
+                    title: 'posicionamiento de cabeza y cuello',
+                    instruction: 'relata por qué es vital mantener el cuello del animal elevado entre 15 y 30 grados tras un golpe en la cabeza.',
+                    tutor: 'visualiza cómo la flexión del mentón hacia el pecho estorba el retorno de sangre desde el cerebro.',
+                    explanation: 'elevar el cuello evita la compresión de la yugular para no aumentar más la PIC.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['compresion', 'yugular', 'pic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'neurología medular',
+                    title: 'localización de lesiones espinales',
+                    instruction: 'Marca afirmaciones sobre la evaluación de reflejos en los miembros posteriores.',
+                    items: [
+                        { text: 'La presencia de reflejos sugiere lesión entre T3 - L3.', color: 'green' },
+                        { text: 'La ausencia de reflejos indica una lesión caudal a L4.', color: 'green' },
+                        { text: 'El dolor profundo es vital para determinar el pronóstico.', color: 'green' },
+                        { text: 'Los miembros anteriores rígidos descartan trauma espinal.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'diferencia entre el reflejo flexor y la percepción real del dolor para juzgar la gravedad.',
+                    explanation: 'evaluar reflejos y dolor profundo permite localizar la lesión y dar un pronóstico.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'preparación operativa',
+                    title: 'material del área de reanimación',
+                    instruction: 'identifica los elementos que deben estar listos en el carro de paro para una maniobra de RCP efectiva.',
+                    items: [
+                        { text: 'Desfibrilador', correct: true },
+                        { text: 'Ambo para el personal', correct: false },
+                        { text: 'Medicación de emergencia (adrenalina)', correct: true },
+                        { text: 'Tubos endotraqueales', correct: true },
+                        { text: 'Máquina de peluquería', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca el equipamiento vital para restablecer el ritmo cardíaco y la ventilación mecánica.',
+                    explanation: 'el área debe tener un carro equipado con desfibrilador y material para RCP avanzado.'
+                },
+                {
+                    type: 'text',
+                    badge: 'técnicas de administración',
+                    title: 'Diazepam por vía intrarectal',
+                    instruction: 'explica el procedimiento para aplicar Diazepam en un perro convulsionando que aún no ha sido canalizado.',
+                    tutor: 'utiliza esta vía alternativa cuando es imposible pinchar una vena debido al movimiento del animal.',
+                    explanation: 'si no se puede canalizar, se aplica un bolo de diazepam por vía intrarectal.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['canalizar', 'bolo', 'intrarectal'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'taller de cálculo',
+                    title: 'dosis de fenobarbital vía oral',
+                    instruction: 'Completar la frase:<br><br>en perros, se inicia con una dosis de carga de ______ mg/kg cada ______ horas durante los dos primeros días.',
+                    blanks: ['4', '12'],
+                    tutor: 'busca los valores estándar recomendados para alcanzar rápidamente niveles terapéuticos en el sistema nervioso.',
+                    explanation: 'se administran 4 mg/kg cada 12 horas para lograr concentraciones de fenobarbital estables.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'monitoreo de eliminación',
+                    title: 'evaluación de la producción de orina',
+                    instruction: 'Marca las acciones correctas para vigilar la función renal en el internado.',
+                    items: [
+                        { text: 'El animal debe estar sondeado para evaluar la diuresis.', color: 'green' },
+                        { text: 'Se considera oliguria si no orina tras el reemplazo de volumen.', color: 'green' },
+                        { text: 'La sobrehidratación se detecta por sonidos pulmonares (crépitos).', color: 'green' },
+                        { text: 'El volumen normal de orina en perros es de 50 ml/kg/hora.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia la cantidad de líquido que entra con la que sale para evitar un edema pulmonar mortal.',
+                    explanation: 'el animal debe estar sondeado para monitorear la diuresis y evitar una sobrehidratación.'
+                },
+                {
+                    type: 'text',
+                    badge: 'higiene del paciente',
+                    title: 'técnica de lavado en internado',
+                    instruction: 'describe cómo se debe realizar el aseo de un animal que requiere curas o limpieza por excreciones.',
+                    tutor: 'busca el uso de estructuras que permitan la limpieza local sin mojar la totalidad del cuerpo.',
+                    explanation: 'se usan bañeras con rejilla para limpiezas locales manteniendo el resto del animal seco.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['baneras', 'rejilla', 'seco'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'taller de laboratorio',
+                    title: 'perfil bioquímico renal extenso',
+                    instruction: 'identifica los parámetros que el asistente debe solicitar al laboratorio para evaluar integralmente un caso de IRA.',
+                    items: [
+                        { text: 'Urea y creatinina', correct: true },
+                        { text: 'Sodio y potasio', correct: true },
+                        { text: 'Fósforo y calcio', correct: true },
+                        { text: 'Transaminasas hepáticas', correct: true },
+                        { text: 'Nivel de glóbulos rojos (hematocrito)', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'incluye tanto los desechos renales como los electrolitos y el estado de la sangre por posibles úlceras.',
+                    explanation: 'la analítica incluye urea, creatinina, electrolitos y hematocrito por riesgo de anemia.'
+                },
+                {
+                    type: 'text',
+                    badge: 'triage traumático',
+                    title: 'flujo del protocolo ABCDE',
+                    instruction: 'detalla los últimos dos pasos (D y E) que completan la evaluación del paciente politraumatizado.',
+                    tutor: 'busca la valoración neurológica mediante el estado de coma y la protección contra el frío.',
+                    explanation: 'se aplica la escala de Glasgow y se cubren las zonas afectadas para prevenir la hipotermia.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['escala', 'glasgow', 'hipotermia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'tiempos terapéuticos',
+                    title: 'monitoreo de la respuesta al Diazepam',
+                    instruction: 'Marca reglas de tiempo para el control de convulsiones.',
+                    items: [
+                        { text: 'El primer bolo suele producir el cese inmediato total.', color: 'red' },
+                        { text: 'Se debe esperar unos 10 minutos para evaluar la respuesta.', color: 'green' },
+                        { text: 'El efecto del diazepam suele mantenerse unos 15 a 20 minutos.', color: 'green' },
+                        { text: 'El fenobarbital actúa de forma instantánea al inyectarse.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'considera que el sistema nervioso requiere un tiempo de estilización antes de aplicar nuevos fármacos.',
+                    explanation: 'se debe esperar 10 minutos tras el bolo para evaluar la respuesta clínica.'
+                },
+                {
+                    type: 'text',
+                    badge: 'tratamiento de edema cerebral',
+                    title: 'uso de soluciones hipertónicas',
+                    instruction: 'explica el procedimiento para administrar Cloruro de Sodio (NaCl) al 7% en un perro con trauma craneano grave.',
+                    tutor: 'considera que esta solución atrae líquido hacia los vasos para "desinflamar" el contenido del cráneo.',
+                    explanation: 'se administra la solución hipertónica por vía intravenosa para reducir rápidamente el edema.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['hipertonica', 'intravenosa', 'edema'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'terapéutica renal avanzada',
+                    title: 'maniobras para inducir la diuresis',
+                    instruction: 'identifica los pasos y fármacos empleados para obligar al riñón a producir orina durante la fase aguda.',
+                    items: [
+                        { text: 'Fluidoterapia controlada', correct: true },
+                        { text: 'Administración de Manitol en bolos', correct: true },
+                        { text: 'Dopamina', correct: true },
+                        { text: 'Furosemida (con precaución)', correct: true },
+                        { text: 'Dieta alta en sodio', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los agentes osmóticos y vasodilatadores que mejoran el flujo a través de los túbulos renales.',
+                    explanation: 'se emplea fluidoterapia con manitol o furosemida para estimular la producción de orina.'
+                }
+            ]
+        };
 
         let currentModule = '';
         let currentIndex = 0;
@@ -1224,10 +1192,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
@@ -1280,32 +1265,5 @@ const modules = {
             }
         }
     </script>
-<script>
-/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
-let lastHuella = 0;
-
-document.addEventListener("mousemove", (e) => {
-    // SOLO cuando está visible la pantalla de selección
-    const inicio = document.getElementById("selectionScreen");
-    if (!inicio || inicio.style.display === "none") return;
-
-    const now = Date.now();
-    if (now - lastHuella < 140) return; // velocidad suave
-    lastHuella = now;
-
-    const huella = document.createElement("span");
-    huella.className = "huella";
-    huella.textContent = "🐾";
-
-    huella.style.left = (e.clientX + 4) + "px";
-    huella.style.top = (e.clientY + 4) + "px";
-
-    document.body.appendChild(huella);
-
-    setTimeout(() => {
-        huella.remove();
-    }, 2800);
-});
-</script>
 </body>
 </html>
